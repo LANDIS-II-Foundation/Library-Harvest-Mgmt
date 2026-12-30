@@ -170,11 +170,9 @@ namespace Landis.Library.HarvestManagement
                     string message = string.Format("  Harvest Inclusion Rule Error:  target number of cells {0} exceeds number in stand {1}", targetNumCells, numActiveCells);
                     throw new ApplicationException(message);
                 }
-                if(numCellsValid >= targetNumCells)
-                {
-                    //Model.Core.UI.WriteLine("       numGoodSites={0}, targetNumCells={1}", numCellsValid, targetNumCells);
-                    return true;
-                }
+
+                // Compare fractions so an exact threshold (e.g. 7% of 100 cells) does not round up.
+                return (double) numCellsValid / numActiveCells >= rule.PercentOfCells;
             }
             
             //If percent == -1, use 'highest' evaluation algorithm
